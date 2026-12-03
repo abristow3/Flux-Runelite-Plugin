@@ -46,9 +46,9 @@ public class ChatCommandHandler {
 		BotmCard card = panel.getBotmCard();
 		ChatMessageBuilder chatMessageBuilder = new ChatMessageBuilder()
 			.append(ChatColorType.NORMAL)
-			.append("Current Boss of the Month: ")
+			.append("Current BOTM: ")
 			.append(ChatColorType.HIGHLIGHT)
-			.append(card.isEventActive() ? card.getBoss().getName() : "Inactive");
+			.append(card.isEventActive() ? card.getTitle() : "Inactive");
 
 		replaceChatMessage(chatMessage, chatMessageBuilder.build());
 	}

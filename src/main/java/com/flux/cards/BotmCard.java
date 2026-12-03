@@ -114,6 +114,10 @@ public class BotmCard extends FluxCard {
         return getConfigBoolean("botmActive");
     }
 
+	public String getTitle() {
+		return StringEscapeUtils.escapeHtml4(getConfigValue("botmTitle", "No active competition"));
+	}
+
     public void refreshLeaderboard() {
         String leaderboardJson = configManager.getConfiguration("flux", "botmLeaderboard");
         if (leaderboardJson == null || leaderboardJson.isEmpty()) {
@@ -138,7 +142,7 @@ public class BotmCard extends FluxCard {
     }
 
     public void updateEventTitle() {
-        String titleText = StringEscapeUtils.escapeHtml4(getConfigValue("botmTitle", "No active competition"));
+        String titleText = getTitle();
         updateWrappedLabelText(eventTitle, titleText, true);
         eventTitle.revalidate();
         eventTitle.repaint();
